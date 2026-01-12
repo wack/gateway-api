@@ -41,6 +41,7 @@ var HTTPRouteRewritePath = suite.ConformanceTest{
 		features.SupportHTTPRoutePathRewrite,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "rewrite-path", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

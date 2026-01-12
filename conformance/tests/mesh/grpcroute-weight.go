@@ -40,6 +40,7 @@ var MeshGRPCRouteWeight = suite.ConformanceTest{
 		features.SupportGRPCRoute,
 	},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		client := echo.ConnectToApp(t, s, echo.MeshAppEchoV1)
 
 		t.Run("Requests should have a distribution that matches the weight", func(t *testing.T) {

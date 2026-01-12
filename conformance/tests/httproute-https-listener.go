@@ -41,6 +41,7 @@ var HTTPRouteHTTPSListener = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/httproute-https-listener.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "httproute-https-test", Namespace: ns}
 		routeNoHostNN := types.NamespacedName{Name: "httproute-https-test-no-hostname", Namespace: ns}

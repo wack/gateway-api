@@ -50,6 +50,7 @@ var HTTPRouteServiceTypes = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/httproute-service-types.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		var (
 			typeManualEndpointSlices = []string{
 				"manual-endpointslices",

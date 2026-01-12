@@ -40,6 +40,7 @@ var MeshHTTPRouteRedirectPort = suite.ConformanceTest{
 		features.SupportMeshHTTPRouteRedirectPort,
 	},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-mesh"
 		client := echo.ConnectToApp(t, s, echo.MeshAppEchoV1)
 

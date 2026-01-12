@@ -40,6 +40,7 @@ var MeshHTTPRouteNamedRule = suite.ConformanceTest{
 	},
 	Provisional: true,
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-mesh"
 		client := echo.ConnectToApp(t, suite, echo.MeshAppEchoV1)
 

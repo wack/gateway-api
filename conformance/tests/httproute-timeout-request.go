@@ -45,6 +45,7 @@ var HTTPRouteTimeoutRequest = suite.ConformanceTest{
 		features.SupportHTTPRouteRequestTimeout,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "request-timeout", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

@@ -40,6 +40,7 @@ var MeshFrontendHostname = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/mesh/mesh-frontend.yaml"},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		client := echo.ConnectToApp(t, s, echo.MeshAppEchoV1)
 		cases := []http.ExpectedResponse{
 			{

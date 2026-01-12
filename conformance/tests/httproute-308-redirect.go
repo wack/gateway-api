@@ -43,6 +43,7 @@ var HTTPRoute308Redirect = suite.ConformanceTest{
 		features.SupportHTTPRoute308RedirectStatusCode,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "redirect-path", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

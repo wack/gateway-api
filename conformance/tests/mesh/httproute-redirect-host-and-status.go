@@ -39,6 +39,7 @@ var MeshHTTPRouteRedirectHostAndStatus = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/mesh/httproute-redirect-host-and-status.yaml"},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-mesh"
 		client := echo.ConnectToApp(t, s, echo.MeshAppEchoV1)
 

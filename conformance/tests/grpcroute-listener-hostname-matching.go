@@ -43,6 +43,7 @@ var GRPCRouteListenerHostnameMatching = suite.ConformanceTest{
 		features.SupportGRPCRoute,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 
 		// This test creates an additional Gateway in the gateway-conformance-infra

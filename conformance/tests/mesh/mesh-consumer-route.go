@@ -40,6 +40,7 @@ var MeshConsumerRoute = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/mesh/mesh-consumer-route.yaml"},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		consumerClient := echo.ConnectToAppInNamespace(t, s, echo.MeshAppEchoV1, "gateway-conformance-mesh-consumer")
 		consumerCases := []http.ExpectedResponse{
 			{

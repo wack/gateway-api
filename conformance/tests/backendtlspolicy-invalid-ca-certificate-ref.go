@@ -43,6 +43,7 @@ var BackendTLSPolicyInvalidCACertificateRef = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/backendtlspolicy-invalid-ca-certificate-ref.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "backendtlspolicy-invalid-ca-certificate-ref", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

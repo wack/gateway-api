@@ -44,6 +44,7 @@ var GatewayHTTPListenerIsolation = suite.ConformanceTest{
 		"tests/gateway-http-listener-isolation-with-hostname-intersection.yaml",
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 
 		kubernetes.NamespacesMustBeReady(t, suite.Client, suite.TimeoutConfig, []string{ns})

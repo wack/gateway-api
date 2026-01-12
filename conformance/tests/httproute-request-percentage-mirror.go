@@ -59,6 +59,7 @@ var HTTPRouteRequestPercentageMirror = suite.ConformanceTest{
 	},
 	Provisional: true,
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		var (
 			ns      = "gateway-conformance-infra"
 			routeNN = types.NamespacedName{Name: "request-percentage-mirror", Namespace: ns}

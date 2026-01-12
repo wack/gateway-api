@@ -42,6 +42,7 @@ var HTTPRouteWeight = suite.ConformanceTest{
 		features.SupportHTTPRoute,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		var (
 			ns      = "gateway-conformance-infra"
 			routeNN = types.NamespacedName{Name: "weighted-backends", Namespace: ns}

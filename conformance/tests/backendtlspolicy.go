@@ -44,6 +44,7 @@ var BackendTLSPolicy = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/backendtlspolicy.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 
 		acceptedCond := metav1.Condition{

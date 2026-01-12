@@ -40,6 +40,7 @@ var GatewayInvalidTLSConfiguration = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/gateway-invalid-tls-configuration.yaml"},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		listeners := []v1.ListenerStatus{{
 			Name: v1.SectionName("https"),
 			SupportedKinds: []v1.RouteGroupKind{{

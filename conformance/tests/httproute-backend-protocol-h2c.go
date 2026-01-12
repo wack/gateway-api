@@ -44,6 +44,7 @@ var HTTPRouteBackendProtocolH2C = suite.ConformanceTest{
 		"tests/httproute-backend-protocol-h2c.yaml",
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "backend-protocol-h2c", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

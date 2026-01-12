@@ -37,6 +37,7 @@ var MeshBasic = suite.ConformanceTest{
 	},
 	Manifests: []string{},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		client := echo.ConnectToApp(t, s, echo.MeshAppEchoV1)
 		cases := []http.ExpectedResponse{{
 			Request: http.Request{

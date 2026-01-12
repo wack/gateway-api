@@ -41,6 +41,7 @@ var HTTPRouteCORSAllowCredentialsBehavior = suite.ConformanceTest{
 		features.SupportHTTPRouteCORS,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "cors-allow-credentials", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

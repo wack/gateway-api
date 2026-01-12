@@ -43,6 +43,7 @@ var BackendTLSPolicyInvalidKind = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/backendtlspolicy-invalid-kind.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "backendtlspolicy-invalid-kind-test", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

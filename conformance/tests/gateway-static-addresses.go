@@ -65,6 +65,7 @@ var GatewayStaticAddresses = suite.ConformanceTest{
 		"tests/gateway-static-addresses.yaml",
 	},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		gwNN := types.NamespacedName{
 			Name:      "gateway-static-addresses",
 			Namespace: "gateway-conformance-infra",

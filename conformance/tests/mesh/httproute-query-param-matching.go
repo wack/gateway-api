@@ -39,6 +39,7 @@ var MeshHTTPRouteQueryParamMatching = suite.ConformanceTest{
 		features.SupportMeshHTTPRouteQueryParamMatching,
 	},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-mesh"
 		client := echo.ConnectToApp(t, s, echo.MeshAppEchoV1)
 

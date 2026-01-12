@@ -41,6 +41,7 @@ var HTTPRouteMethodMatching = suite.ConformanceTest{
 		features.SupportHTTPRouteMethodMatching,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "method-matching", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

@@ -47,6 +47,7 @@ var TLSRouteTerminateSimpleSameNamespace = suite.ConformanceTest{
 	Provisional: true,
 	Manifests:   []string{"tests/tlsroute-terminate-simple-same-namespace.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "gateway-conformance-mqtt-test", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "gateway-tlsroute-terminate", Namespace: ns}

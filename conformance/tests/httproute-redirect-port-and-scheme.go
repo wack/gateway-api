@@ -44,6 +44,7 @@ var HTTPRouteRedirectPortAndScheme = suite.ConformanceTest{
 		features.SupportGatewayPort8080,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

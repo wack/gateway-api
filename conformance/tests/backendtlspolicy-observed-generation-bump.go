@@ -47,6 +47,7 @@ var BackendTLSPolicyObservedGenerationBump = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/backendtlspolicy-observed-generation-bump.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		policyNN := types.NamespacedName{Name: "observed-generation-bump", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

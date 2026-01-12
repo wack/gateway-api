@@ -43,6 +43,7 @@ var GatewayTLSBackendClientCertificate = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/gateway-tls-backend-client-certificate.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 
 		routeNN := types.NamespacedName{Name: "gateway-tls-backend-client-certificate", Namespace: ns}

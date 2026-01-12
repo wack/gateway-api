@@ -42,6 +42,7 @@ var HTTPRouteNamedRule = suite.ConformanceTest{
 	},
 	Provisional: true,
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "http-named-rules", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

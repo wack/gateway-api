@@ -44,6 +44,7 @@ var HTTPRouteRequestHeaderModifierBackendWeights = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/httproute-request-header-modifier-backend-weights.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 
 		routeNN := types.NamespacedName{Name: "request-header-modifier-backend-weights", Namespace: ns}

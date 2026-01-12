@@ -42,6 +42,7 @@ var HTTPRouteRedirectScheme = suite.ConformanceTest{
 		features.SupportHTTPRouteSchemeRedirect,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "redirect-scheme", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

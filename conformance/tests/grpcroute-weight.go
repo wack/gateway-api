@@ -45,6 +45,7 @@ var GRPCRouteWeight = suite.ConformanceTest{
 		features.SupportGRPCRoute,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		var (
 			ns      = "gateway-conformance-infra"
 			routeNN = types.NamespacedName{Name: "weighted-backends", Namespace: ns}

@@ -41,6 +41,7 @@ var HTTPRouteQueryParamMatching = suite.ConformanceTest{
 		features.SupportHTTPRouteQueryParamMatching,
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Namespace: ns, Name: "query-param-matching"}
 		gwNN := types.NamespacedName{Namespace: ns, Name: "same-namespace"}

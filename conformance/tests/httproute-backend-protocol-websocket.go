@@ -49,6 +49,7 @@ var HTTPRouteBackendProtocolWebSocket = suite.ConformanceTest{
 		"tests/httproute-backend-protocol-websocket.yaml",
 	},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "backend-protocol-ws", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

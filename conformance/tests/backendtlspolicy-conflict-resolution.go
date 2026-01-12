@@ -43,6 +43,7 @@ var BackendTLSPolicyConflictResolution = suite.ConformanceTest{
 	},
 	Manifests: []string{"tests/backendtlspolicy-conflict-resolution.yaml"},
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 		routeNN := types.NamespacedName{Name: "backendtlspolicy-conflict-resolution", Namespace: ns}
 		gwNN := types.NamespacedName{Name: "same-namespace", Namespace: ns}

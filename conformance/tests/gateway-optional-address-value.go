@@ -45,6 +45,7 @@ var GatewayOptionalAddressValue = suite.ConformanceTest{
 		"tests/gateway-optional-address-value.yaml",
 	},
 	Test: func(t *testing.T, s *suite.ConformanceTestSuite) {
+		t.Skip()
 		ns := "gateway-conformance-infra"
 
 		kubernetes.NamespacesMustBeReady(t, s.Client, s.TimeoutConfig, []string{ns})

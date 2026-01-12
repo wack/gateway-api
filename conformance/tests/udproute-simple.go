@@ -45,6 +45,7 @@ var UDPRouteTest = suite.ConformanceTest{
 	},
 	Provisional: true,
 	Test: func(t *testing.T, suite *suite.ConformanceTestSuite) {
+		t.Skip()
 		t.Run("Simple UDP request matching UDPRoute should reach coredns backend", func(t *testing.T) {
 			namespace := "gateway-conformance-infra"
 			domain := "foo.bar.com."

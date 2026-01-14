@@ -63,3 +63,13 @@ site-src/reference/**/spec.md
 site-src/reference/**/specx.md
 
 .lycheecache
+
+# Devenv
+.devenv*
+devenv.local.nix
+
+# direnv
+.direnv
+
+# pre-commit
+.pre-commit-config.yaml

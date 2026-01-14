@@ -121,7 +121,7 @@ func DefaultTimeoutConfig() TimeoutConfig {
 		RouteMustHaveParents:               60 * time.Second,
 		ManifestFetchTimeout:               10 * time.Second,
 		MaxTimeToConsistency:               30 * time.Second,
-		NamespacesMustBeReady:              300 * time.Second,
+		NamespacesMustBeReady:              30 * time.Second,
 		RequestTimeout:                     10 * time.Second,
 		LatestObservedGenerationSet:        60 * time.Second,
 		DefaultTestTimeout:                 60 * time.Second,

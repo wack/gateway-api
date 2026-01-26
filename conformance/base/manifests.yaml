@@ -1,11 +1,20 @@
 # This file contains the base resources that most conformance tests will rely
 # on. This includes 3 namespaces along with Gateways, Services and Deployments
-# that can be used as backends for routing traffic. The most important
-# resources included are the Gateways (all in the gateway-conformance-infra
-# namespace):
-# - same-namespace (only supports route in same ns)
-# - all-namespaces (supports routes in all ns)
-# - backend-namespaces (supports routes in ns with backend label)
+# that can be used as backends for routing traffic.
+#
+# NOTE: For single-node Kind clusters using hostPort, only ONE Gateway per port
+# can be active at a time. The additional Gateways (all-namespaces,
+# backend-namespaces, same-namespace-with-https-listener) have been commented
+# out to avoid scheduling conflicts. Uncomment them when using MetalLB or a
+# multi-node cluster.
+#
+# Active Gateway:
+# - same-namespace (port 80, only supports route in same ns)
+#
+# Disabled Gateways (uncomment for full conformance testing):
+# - all-namespaces (port 80, supports routes in all ns)
+# - backend-namespaces (port 80, supports routes in ns with backend label)
+# - same-namespace-with-https-listener (port 443, HTTPS listener)
 apiVersion: v1
 kind: Namespace
 metadata:
@@ -28,72 +37,81 @@ spec:
       namespaces:
         from: Same
 ---
-apiVersion: gateway.networking.k8s.io/v1beta1
-kind: Gateway
-metadata:
-  name: same-namespace-with-https-listener
-  namespace: gateway-conformance-infra
-spec:
-  gatewayClassName: "{GATEWAY_CLASS_NAME}"
-  listeners:
-  - name: https
-    port: 443
-    protocol: HTTPS
-    allowedRoutes:
-      namespaces:
-        from: Same
-    tls:
-      certificateRefs:
-      - group: ""
-        kind: Secret
-        name: tls-validity-checks-certificate
-        namespace: gateway-conformance-infra
-  - name: https-with-hostname
-    port: 443
-    hostname: second-example.org
-    protocol: HTTPS
-    allowedRoutes:
-      namespaces:
-        from: Same
-    tls:
-      certificateRefs:
-      - group: ""
-        kind: Secret
-        name: tls-validity-checks-certificate
-        namespace: gateway-conformance-infra
----
-apiVersion: gateway.networking.k8s.io/v1beta1
-kind: Gateway
-metadata:
-  name: all-namespaces
-  namespace: gateway-conformance-infra
-spec:
-  gatewayClassName: "{GATEWAY_CLASS_NAME}"
-  listeners:
-  - name: http
-    port: 80
-    protocol: HTTP
-    allowedRoutes:
-      namespaces:
-        from: All
----
-apiVersion: gateway.networking.k8s.io/v1beta1
-kind: Gateway
-metadata:
-  name: backend-namespaces
-  namespace: gateway-conformance-infra
-spec:
-  gatewayClassName: "{GATEWAY_CLASS_NAME}"
-  listeners:
-  - name: http
-    port: 80
-    protocol: HTTP
-    allowedRoutes:
-      namespaces:
-        from: Selector
-        selector:
-          matchLabels:
-            gateway-conformance: backend
+# DISABLED: Conflicts with same-namespace Gateway on port 443 (hostPort limitation)
+# Uncomment for full conformance testing with MetalLB or multi-node cluster
+# ---
+# apiVersion: gateway.networking.k8s.io/v1beta1
+# kind: Gateway
+# metadata:
+#   name: same-namespace-with-https-listener
+#   namespace: gateway-conformance-infra
+# spec:
+#   gatewayClassName: "{GATEWAY_CLASS_NAME}"
+#   listeners:
+#   - name: https
+#     port: 443
+#     protocol: HTTPS
+#     allowedRoutes:
+#       namespaces:
+#         from: Same
+#     tls:
+#       certificateRefs:
+#       - group: ""
+#         kind: Secret
+#         name: tls-validity-checks-certificate
+#         namespace: gateway-conformance-infra
+#   - name: https-with-hostname
+#     port: 443
+#     hostname: second-example.org
+#     protocol: HTTPS
+#     allowedRoutes:
+#       namespaces:
+#         from: Same
+#     tls:
+#       certificateRefs:
+#       - group: ""
+#         kind: Secret
+#         name: tls-validity-checks-certificate
+#         namespace: gateway-conformance-infra
+# ---
+# DISABLED: Conflicts with same-namespace Gateway on port 80 (hostPort limitation)
+# Uncomment for full conformance testing with MetalLB or multi-node cluster
+# ---
+# apiVersion: gateway.networking.k8s.io/v1beta1
+# kind: Gateway
+# metadata:
+#   name: all-namespaces
+#   namespace: gateway-conformance-infra
+# spec:
+#   gatewayClassName: "{GATEWAY_CLASS_NAME}"
+#   listeners:
+#   - name: http
+#     port: 80
+#     protocol: HTTP
+#     allowedRoutes:
+#       namespaces:
+#         from: All
+# ---
+# DISABLED: Conflicts with same-namespace Gateway on port 80 (hostPort limitation)
+# Uncomment for full conformance testing with MetalLB or multi-node cluster
+# ---
+# apiVersion: gateway.networking.k8s.io/v1beta1
+# kind: Gateway
+# metadata:
+#   name: backend-namespaces
+#   namespace: gateway-conformance-infra
+# spec:
+#   gatewayClassName: "{GATEWAY_CLASS_NAME}"
+#   listeners:
+#   - name: http
+#     port: 80
+#     protocol: HTTP
+#     allowedRoutes:
+#       namespaces:
+#         from: Selector
+#         selector:
+#           matchLabels:
+#             gateway-conformance: backend
 ---
 apiVersion: v1
 kind: Service

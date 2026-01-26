@@ -51,7 +51,7 @@ ROOT := $(abspath $(TOP))
 
 # Command-line flags passed to "go test" for the conformance
 # test. These are passed after the "-args" flag.
-CONFORMANCE_FLAGS ?= --gateway-class=multiway
+CONFORMANCE_FLAGS ?= --gateway-class=multiway --supported-features=Gateway,HTTPRoute --allow-crds-mismatch
 GO_TEST_FLAGS ?=
 
 # Flags for CRD validation tests

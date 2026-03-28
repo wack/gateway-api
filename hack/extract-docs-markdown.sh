@@ -33,6 +33,8 @@ set -o pipefail
 
 SCRIPT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/.. && pwd)"
 OUTPUT_DIR="${1:-${SCRIPT_ROOT}/docs-markdown}"
+# Resolve to absolute path so cd's within the script don't break it
+OUTPUT_DIR="$(cd "${SCRIPT_ROOT}" && mkdir -p "${OUTPUT_DIR}" && cd "${OUTPUT_DIR}" && pwd)"
 
 echo "Assembling documentation markdown into ${OUTPUT_DIR}"
 

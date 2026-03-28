@@ -1,6 +1,6 @@
 module sigs.k8s.io/gateway-api/tests
 
-go 1.25.0
+go 1.24.7
 
 replace sigs.k8s.io/gateway-api => ../
 

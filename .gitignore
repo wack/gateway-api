@@ -66,4 +66,5 @@ site-src/wizard/wasm_exec.js
 site-src/wizard/data/*
 
 .lycheecache
+/markdown-site
 

@@ -242,6 +242,10 @@ wizard-wasm:
 wizard-data:
 	python3 hack/mkdocs-generate-controller-wizard-data.py --all -o site-src/wizard/data/controller-wizard-data.json
 
+.PHONY: markdown-docs
+markdown-docs: api-ref-docs
+	hack/build-markdown-docs.sh
+
 .PHONY: serve
 serve: wizard-wasm
 	@echo "Tip: Run 'make wizard-data' first if you have conformance/reports/ to load implementation data."

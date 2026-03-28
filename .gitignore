@@ -50,6 +50,7 @@ Session.vim
 /www/test_out
 .*.timestamp
 /site
+/docs-markdown
 go.work.sum
 /tmp
 /conformance.test

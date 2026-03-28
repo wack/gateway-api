@@ -226,3 +226,10 @@ update-geps:
 .PHONY: api-ref-docs
 api-ref-docs:
 	hack/mkdocs/generate.sh
+
+# Extract all documentation as markdown (without HTML conversion).
+# Output goes to docs-markdown/ by default, or pass DOCS_MARKDOWN_DIR.
+DOCS_MARKDOWN_DIR ?= docs-markdown
+.PHONY: extract-docs-markdown
+extract-docs-markdown: update-geps api-ref-docs
+	hack/extract-docs-markdown.sh $(DOCS_MARKDOWN_DIR)
